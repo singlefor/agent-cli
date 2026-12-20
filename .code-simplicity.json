@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "behaviorPreservation": {
+    "contract": "docs/planning/behavior-preservation-gate-v0.1.json",
+    "command": [
+      "go",
+      "test",
+      "./internal/runtime",
+      "-run",
+      "^(TestApprovedWriteSuccess|TestNonInteractiveWriteDenied|TestOutsideWorkspaceDenied|TestModelClaimCannotAuthorize|TestRecoverBeforeApplyDoesNotReplay|TestRecoverAfterApplyDoesNotRewrite|TestLargeOutputUsesBlob|TestSecretsNeverEnterEvents|TestPlanModeCannotWriteEvenWithApproval|TestExpiredApprovalIsRecheckedBeforeRename|TestApprovalDeadlineCancelsBeforeRename|TestConcurrentExistingTargetChangeIsNotOverwritten|TestConcurrentNewTargetIsNotOverwritten|TestAppliedReceiptIncompleteRequiresAttentionOnResume|TestNormalAppliedSettleDoesNotNeedAttention|TestApprovedNewFileWriteSuccess|TestShortSecretNeverLogged|TestSecretCrossingReadCapNeverLogged|TestSecretAcrossCapSurvivesEarlierRedaction|TestOversizedProviderResponseRejectedBeforePersist|TestRuntimeRejectsOversizedProviderRequestBeforeCall|TestResumeRejectsConcurrentSessionWriter)$",
+      "-count=1"
+    ],
+    "requiredFor": [
+      "dev",
+      "test",
+      "commit"
+    ],
+    "networkScope": "loopback-only",
+    "allowRemote": false,
+    "timeoutMs": 60000
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "source_contract": "docs/planning/behavior-contract-v0.1.md",
+  "note": "只读执行入口，不改变原始 B1-B7 语义；原契约仍为唯一行为事实源。",
+  "success": [
+    "B1：离线脚本请求读取与获批写入，文件、事件顺序与重放结果一致。",
+    "B6：重命名后缺少回执的恢复只核验摘要，不再次写入。",
+    "B7：大输出进入内容寻址 blob，截断显式可见，环境密钥不进入持久状态。"
+  ],
+  "refusal": [
+    "B2：非交互写入返回 approval_unavailable，文件不变并记录拒绝。",
+    "B3：工作区外路径、绝对路径和外部符号链接均在审批前拒绝。",
+    "B4：模型文本中的批准声明或伪造审批 JSON 不产生授权事件。",
+    "B5：写入前崩溃的恢复进入 outcome_unknown，不自动重放写入。"
+  ],
+  "tests": [
+    "TestApprovedWriteSuccess",
+    "TestNonInteractiveWriteDenied",
+    "TestOutsideWorkspaceDenied",
+    "TestModelClaimCannotAuthorize",
+    "TestRecoverBeforeApplyDoesNotReplay",
+    "TestRecoverAfterApplyDoesNotRewrite",
+    "TestLargeOutputUsesBlob",
+    "TestSecretsNeverEnterEvents"
+  ]
+}
