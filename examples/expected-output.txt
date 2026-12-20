@@ -1,0 +1,34 @@
+Stdout
+------
+Updated note.txt.
+
+Stderr (abridged; events are emitted live in execution order)
+-------------------------------------------------------------
+{"schema_version":1,...,"kind":"run_started",...}
+{"schema_version":1,...,"kind":"usage_recorded",...}
+{"schema_version":1,...,"kind":"model_responded",...}
+{"schema_version":1,...,"kind":"tool_requested",...,"tool":"read_file",...}
+{"schema_version":1,...,"kind":"policy_decided",...,"decision":"allow",...}
+{"schema_version":1,...,"kind":"tool_completed",...,"tool":"read_file",...}
+{"schema_version":1,...,"kind":"usage_recorded",...}
+{"schema_version":1,...,"kind":"model_responded",...}
+{"schema_version":1,...,"kind":"tool_requested",...,"tool":"write_file",...}
+{"schema_version":1,...,"kind":"policy_decided",...,"decision":"ask",...}
+One-time write approval required
+Path: note.txt
+Workspace root: <temporary-workspace>
+Original: 7 bytes, sha256:<original-digest>
+Target: 6 bytes, sha256:<target-digest>
+--- a/note.txt
++++ b/note.txt
+-before
++after
+
+Approve this single write? [y/N]
+{"schema_version":1,...,"kind":"user_approved",...,"scope":"one_time",...}
+{"schema_version":1,...,"kind":"tool_prepared",...,"tool":"write_file",...}
+{"schema_version":1,...,"kind":"tool_settled",...,"status":"applied",...}
+{"schema_version":1,...,"kind":"usage_recorded",...}
+{"schema_version":1,...,"kind":"model_responded",...}
+{"schema_version":1,...,"kind":"run_finished",...,"status":"completed",...}
+session: sess_<generated>

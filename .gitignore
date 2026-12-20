@@ -1,0 +1,4 @@
+/agent-cli
+/coverage.out
+*.test
+.DS_Store
